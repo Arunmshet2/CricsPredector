@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card fade-in">
+    <div class="card-header">
+        <h1>Match <span class="highlight">Situation</span></h1>
+        <p>Enter the current match data to harness the power of AI predictions.</p>
+    </div>
+    
+    <form action="{% url 'predict_score' %}" method="POST" class="prediction-form">
+        {% csrf_token %}
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="batting_team">Batting Team</label>
+                <select name="batting_team" id="batting_team" required>
+                    <option value="" disabled selected>Select Team</option>
+                    {% for team in teams %}
+                        <option value="{{ team }}">{{ team }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="bowling_team">Bowling Team</label>
+                <select name="bowling_team" id="bowling_team" required>
+                    <option value="" disabled selected>Select Team</option>
+                    {% for team in teams %}
+                        <option value="{{ team }}">{{ team }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group full-width">
+                <label for="venue">Venue</label>
+                <select name="venue" id="venue" required>
+                    <option value="" disabled selected>Select Venue</option>
+                    {% for venue in venues %}
+                        <option value="{{ venue }}">{{ venue }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="current_score">Current Score</label>
+                <input type="number" name="current_score" id="current_score" min="0" required placeholder="e.g. 120">
+            </div>
+            
+            <div class="form-group">
+                <label for="overs">Overs Bowled</label>
+                <input type="number" name="overs" id="overs" min="0" max="20" step="0.1" required placeholder="e.g. 14.5">
+            </div>
+            
+            <div class="form-group">
+                <label for="wickets">Wickets Fallen</label>
+                <input type="number" name="wickets" id="wickets" min="0" max="10" required placeholder="e.g. 3">
+            </div>
+            
+            <div class="form-group">
+                <label for="target_score">Target Score (Optional)</label>
+                <input type="number" name="target_score" id="target_score" min="0" placeholder="e.g. 185 (If Chasing)">
+            </div>
+            
+            <div class="form-group">
+                <label for="runs_last_5">Runs in Last 5 Overs</label>
+                <input type="number" name="runs_last_5" id="runs_last_5" min="0" required placeholder="e.g. 45">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn-primary pulse-btn">
+            Generate AI Prediction 🚀
+        </button>
+    </form>
+</div>
+{% endblock %}

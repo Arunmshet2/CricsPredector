@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cricket Predictor</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="{% url 'index' %}" class="logo">
+                <span class="logo-icon">🏏</span> AI <span class="highlight">CRICKET</span> PREDICTOR
+            </a>
+            <div class="nav-links">
+                <a href="{% url 'index' %}">Predictor</a>
+                <a href="#about">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2024 AI Cricket Analytics. Powered by <span class="highlight">Scikit-Learn</span> & <span class="highlight">XGBoost</span>.</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
